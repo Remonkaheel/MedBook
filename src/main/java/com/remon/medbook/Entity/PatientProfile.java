@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.remon.medbook.Entity;
+package com.remon.medbook.entity;
 
 import java.time.LocalDate;
 
@@ -26,7 +26,6 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class PatientProfile {
 	
 	@Id

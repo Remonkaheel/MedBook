@@ -1,14 +1,14 @@
 /**
  * 
  */
-package com.remon.medbook.Entity;
+package com.remon.medbook.entity;
 
 import java.time.LocalDateTime;
 
 import org.hibernate.annotations.CreationTimestamp;
 
-import com.remon.medbook.Enums.AppointmentStatus;
-import com.remon.medbook.Enums.Role;
+import com.remon.medbook.enums.AppointmentStatus;
+import com.remon.medbook.enums.Role;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -21,7 +21,6 @@ import lombok.*;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Appointment {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

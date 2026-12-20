@@ -1,4 +1,4 @@
-package com.remon.medbook.Enums;
+package com.remon.medbook.enums;
 
 public enum AppointmentStatus {
 	BOOKED,

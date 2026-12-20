@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.remon.medbook.Entity;
+package com.remon.medbook.entity;
 
 import java.math.BigDecimal;
 
@@ -27,7 +27,6 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class DoctorProfile {
 	
 	@Id
@@ -44,7 +43,7 @@ public class DoctorProfile {
 	@Column(columnDefinition = "TEXT")
 	private String bio;
 	
-	//@Column(nullable = false , precision = 10 , scale = 2)
-	//private BigDecimal consultationFee;
+	@Column(nullable = false , precision = 10 , scale = 2)
+	private BigDecimal consultationFee;
 	
 }
