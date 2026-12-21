@@ -1,0 +1,57 @@
+/**
+ * 
+ */
+package com.remon.medbook.service;
+
+import java.util.Optional;
+
+import org.springframework.boot.context.config.ConfigDataResourceNotFoundException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.remon.medbook.entity.User;
+import com.remon.medbook.enums.Role;
+import com.remon.medbook.repository.UserRepository;
+
+/**
+ * 
+ */
+@Service
+@Transactional
+public class UserService {
+	
+	private final UserRepository userRepository;
+	
+	public UserService(UserRepository userRepository) {
+		this.userRepository= userRepository ;
+	}
+
+	
+	public User register (String fullname ,String email , String password ,String phone , Role role  ) {
+		
+		String normalizedEmail = email.trim().toLowerCase();
+		
+		if(userRepository.existsByEmail(normalizedEmail)) {
+			throw new IllegalArgumentException("Email already regisered: "+ normalizedEmail);
+		}
+		
+		User user = new User();
+		user.setFullName(fullname);
+		user.setEmail(normalizedEmail);
+		user.setPassword(password);
+		user.setPhone(phone);
+		user.setRole(role);
+		
+		return userRepository.save(user); 		
+		
+	}
+	
+	@Transactional(readOnly = true)
+	public User getByEmail(String email) {
+		
+	    String normalizedEmail = email.trim().toLowerCase();
+	    
+	    return userRepository.findByEmail(normalizedEmail)
+	            .orElseThrow(() -> new IllegalArgumentException("User not found with email: " + normalizedEmail));
+	}
+}
