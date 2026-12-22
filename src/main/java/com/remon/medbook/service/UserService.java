@@ -3,6 +3,7 @@
  */
 package com.remon.medbook.service;
 
+import java.util.Locale;
 import java.util.Optional;
 
 import org.springframework.boot.context.config.ConfigDataResourceNotFoundException;
@@ -29,9 +30,9 @@ public class UserService {
 	}
 
 	
-	public User register (String fullname ,String email , String password ,String phone , Role role  ) {
+	public User register (String fullname ,String email , String password ,String phone  ) {
 		
-		String normalizedEmail = email.trim().toLowerCase();
+		String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
 		
 		if(userRepository.existsByEmail(normalizedEmail)) {
 			throw new DuplicateEmailException("Email already regisered: "+ normalizedEmail);
@@ -42,7 +43,7 @@ public class UserService {
 		user.setEmail(normalizedEmail);
 		user.setPassword(password);
 		user.setPhone(phone);
-		user.setRole(role);
+		user.setRole(Role.PATIENT);
 		
 		return userRepository.save(user); 		
 		

@@ -27,8 +27,8 @@ public class UserController {
                 request.fullName(),
                 request.email(),
                 request.password(),
-                request.phone(),
-                request.role()
+                request.phone()
+               // request.role()
         );
 
         UserResponse response = toResponse(saved);

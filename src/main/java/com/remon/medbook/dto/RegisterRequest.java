@@ -20,10 +20,10 @@ public record RegisterRequest (
 		@Size(min = 6 ,message = "Password must be at least 6 characters")
 		String password,
 		
-		String phone,
+		String phone
 		
-		@NotNull(message = "Role is required")
-		Role role
+//		@NotNull(message = "Role is required")
+//		Role role
 		
 		)
 {}
