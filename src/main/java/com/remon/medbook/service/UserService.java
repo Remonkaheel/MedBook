@@ -52,7 +52,7 @@ public class UserService {
 	@Transactional(readOnly = true)
 	public User getByEmail(String email) {
 		
-	    String normalizedEmail = email.trim().toLowerCase();
+	    String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
 	    
 	    return userRepository.findByEmail(normalizedEmail)
 	            .orElseThrow(() -> new UserNotFoundException("User not found with email: " + normalizedEmail));
