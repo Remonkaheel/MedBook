@@ -11,6 +11,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.remon.medbook.entity.User;
 import com.remon.medbook.enums.Role;
+import com.remon.medbook.exception.DuplicateEmailException;
+import com.remon.medbook.exception.UserNotFoundException;
 import com.remon.medbook.repository.UserRepository;
 
 /**
@@ -32,7 +34,7 @@ public class UserService {
 		String normalizedEmail = email.trim().toLowerCase();
 		
 		if(userRepository.existsByEmail(normalizedEmail)) {
-			throw new IllegalArgumentException("Email already regisered: "+ normalizedEmail);
+			throw new DuplicateEmailException("Email already regisered: "+ normalizedEmail);
 		}
 		
 		User user = new User();
@@ -52,6 +54,14 @@ public class UserService {
 	    String normalizedEmail = email.trim().toLowerCase();
 	    
 	    return userRepository.findByEmail(normalizedEmail)
-	            .orElseThrow(() -> new IllegalArgumentException("User not found with email: " + normalizedEmail));
+	            .orElseThrow(() -> new UserNotFoundException("User not found with email: " + normalizedEmail));
 	}
+	@Transactional(readOnly = true)
+	public User getById(Long id) {
+		
+		return userRepository.findById(id)
+				.orElseThrow(() -> new UserNotFoundException("User not found with id: " + id));
+		
+	}
+	
 }
