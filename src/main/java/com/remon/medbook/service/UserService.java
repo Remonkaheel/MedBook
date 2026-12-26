@@ -35,7 +35,7 @@ public class UserService {
 		String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
 		
 		if(userRepository.existsByEmail(normalizedEmail)) {
-			throw new DuplicateEmailException("Email already regisered: "+ normalizedEmail);
+			throw new DuplicateEmailException("Email is already registered: "+ normalizedEmail);
 		}
 		
 		User user = new User();
