@@ -7,6 +7,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 import org.springframework.boot.context.config.ConfigDataResourceNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,10 +25,15 @@ import com.remon.medbook.repository.UserRepository;
 public class UserService {
 	
 	private final UserRepository userRepository;
+	private final PasswordEncoder passwordEncoder;
 	
-	public UserService(UserRepository userRepository) {
-		this.userRepository= userRepository ;
-	}
+	public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+
+		this.userRepository = userRepository;
+
+		this.passwordEncoder = passwordEncoder;
+
+		}
 
 	
 	public User register (String fullname ,String email , String password ,String phone  ) {
@@ -41,7 +47,7 @@ public class UserService {
 		User user = new User();
 		user.setFullName(fullname);
 		user.setEmail(normalizedEmail);
-		user.setPassword(password);
+		user.setPassword(passwordEncoder.encode(password));
 		user.setPhone(phone);
 		user.setRole(Role.PATIENT);
 		
